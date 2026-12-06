@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="{{ current_lang or 'pt-BR' }}" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}Jellyfin-refina{% endblock %} - Acervo Multimídia</title>
-  
+  <title>{% block title %}Jellyfin-refina{% endblock %} - {{ t('app.title_suffix') }}</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -27,23 +28,56 @@
       }
     }
   </script>
-  
+
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
+
   <!-- Custom CSS -->
   <link rel="stylesheet" href="/static/css/custom.css">
-  
+
   {% block extra_head %}{% endblock %}
 </head>
 <body class="bg-[#0b0f19] text-gray-100 flex flex-col min-h-screen selection:bg-indigo-600 selection:text-white">
+
+  {% macro render_flag(code) -%}
+    {% if code == 'pt-BR' %}
+    <svg class="w-5 h-3.5 rounded-[2px] flex-shrink-0 shadow-sm" viewBox="0 0 24 16" aria-hidden="true">
+      <rect width="24" height="16" fill="#009B3A"/>
+      <polygon points="12,2 22,8 12,14 2,8" fill="#FFDF00"/>
+      <circle cx="12" cy="8" r="3.5" fill="#002776"/>
+    </svg>
+    {% elif code == 'en-US' %}
+    <svg class="w-5 h-3.5 rounded-[2px] flex-shrink-0 shadow-sm" viewBox="0 0 24 16" aria-hidden="true">
+      <rect width="24" height="16" fill="#B22234"/>
+      <rect y="2" width="24" height="2" fill="#FFFFFF"/>
+      <rect y="6" width="24" height="2" fill="#FFFFFF"/>
+      <rect y="10" width="24" height="2" fill="#FFFFFF"/>
+      <rect y="14" width="24" height="2" fill="#FFFFFF"/>
+      <rect width="10" height="8" fill="#3C3B6E"/>
+      <circle cx="2.5" cy="2" r="0.6" fill="#FFFFFF"/>
+      <circle cx="5" cy="2" r="0.6" fill="#FFFFFF"/>
+      <circle cx="7.5" cy="2" r="0.6" fill="#FFFFFF"/>
+      <circle cx="3.75" cy="4" r="0.6" fill="#FFFFFF"/>
+      <circle cx="6.25" cy="4" r="0.6" fill="#FFFFFF"/>
+      <circle cx="2.5" cy="6" r="0.6" fill="#FFFFFF"/>
+      <circle cx="5" cy="6" r="0.6" fill="#FFFFFF"/>
+      <circle cx="7.5" cy="6" r="0.6" fill="#FFFFFF"/>
+    </svg>
+    {% else %}
+    <svg class="w-5 h-3.5 rounded-[2px] flex-shrink-0 shadow-sm" viewBox="0 0 24 16" aria-hidden="true">
+      <rect width="24" height="16" fill="#AA151B"/>
+      <rect y="4" width="24" height="8" fill="#F1BF00"/>
+      <rect x="4" y="6" width="2.5" height="4" rx="0.5" fill="#AA151B"/>
+    </svg>
+    {% endif %}
+  {%- endmacro %}
 
   {% if user %}
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-40 bg-[#111827]/90 backdrop-blur-md border-b border-gray-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
-        
+
         <!-- Logo e Nome do Sistema -->
         <div class="flex items-center space-x-3">
           <a href="/dashboard" class="flex items-center space-x-3 group">
@@ -55,46 +89,75 @@
                 Jellyfin-refina
               </span>
               <span class="block text-[10px] text-indigo-400 font-medium uppercase tracking-widest -mt-1">
-                Media Suite &amp; Curator
+                {{ t('app.tagline') }}
               </span>
             </div>
           </a>
         </div>
 
         <!-- Menu de Navegação Desktop -->
-        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium">
-          <a href="/dashboard" class="px-3 py-2 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition flex items-center space-x-1.5 {% if request.url.path == '/dashboard' or request.url.path == '/' %}bg-indigo-600/20 text-indigo-300 font-semibold border border-indigo-500/30{% endif %}">
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-1.5 text-sm font-medium">
+          <a href="/dashboard" class="px-2.5 py-2 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition flex items-center space-x-1.5 {% if request.url.path == '/dashboard' or request.url.path == '/' %}bg-indigo-600/20 text-indigo-300 font-semibold border border-indigo-500/30{% endif %}">
             <i class="fas fa-chart-pie text-xs"></i>
-            <span>Dashboard</span>
+            <span>{{ t('nav.dashboard') }}</span>
           </a>
-          <a href="/directories" class="px-3 py-2 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition flex items-center space-x-1.5 {% if request.url.path == '/directories' %}bg-indigo-600/20 text-indigo-300 font-semibold border border-indigo-500/30{% endif %}">
+          <a href="/directories" class="px-2.5 py-2 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition flex items-center space-x-1.5 {% if request.url.path == '/directories' %}bg-indigo-600/20 text-indigo-300 font-semibold border border-indigo-500/30{% endif %}">
             <i class="fas fa-folder-tree text-xs"></i>
-            <span>Diretórios</span>
+            <span>{{ t('nav.directories') }}</span>
           </a>
-          <a href="/movies" class="px-3 py-2 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition flex items-center space-x-1.5 {% if request.url.path.startswith('/movies') %}bg-indigo-600/20 text-indigo-300 font-semibold border border-indigo-500/30{% endif %}">
+          <a href="/movies" class="px-2.5 py-2 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition flex items-center space-x-1.5 {% if request.url.path.startswith('/movies') %}bg-indigo-600/20 text-indigo-300 font-semibold border border-indigo-500/30{% endif %}">
             <i class="fas fa-film text-xs"></i>
-            <span>Filmes</span>
+            <span>{{ t('nav.movies') }}</span>
           </a>
-          <a href="/series" class="px-3 py-2 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition flex items-center space-x-1.5 {% if request.url.path.startswith('/series') %}bg-indigo-600/20 text-indigo-300 font-semibold border border-indigo-500/30{% endif %}">
+          <a href="/series" class="px-2.5 py-2 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition flex items-center space-x-1.5 {% if request.url.path.startswith('/series') %}bg-indigo-600/20 text-indigo-300 font-semibold border border-indigo-500/30{% endif %}">
             <i class="fas fa-tv text-xs"></i>
-            <span>Séries</span>
+            <span>{{ t('nav.series') }}</span>
           </a>
-          <a href="/shows" class="px-3 py-2 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition flex items-center space-x-1.5 {% if request.url.path.startswith('/shows') %}bg-indigo-600/20 text-indigo-300 font-semibold border border-indigo-500/30{% endif %}">
+          <a href="/shows" class="px-2.5 py-2 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition flex items-center space-x-1.5 {% if request.url.path.startswith('/shows') %}bg-indigo-600/20 text-indigo-300 font-semibold border border-indigo-500/30{% endif %}">
             <i class="fas fa-guitar text-xs"></i>
-            <span>Shows</span>
+            <span>{{ t('nav.shows') }}</span>
           </a>
-          <a href="/recommendations" class="px-3 py-2 rounded-lg hover:bg-indigo-950/50 text-indigo-300 hover:text-indigo-200 transition flex items-center space-x-1.5 bg-indigo-950/30 border border-indigo-500/30">
+          <a href="/recommendations" class="px-2.5 py-2 rounded-lg hover:bg-indigo-950/50 text-indigo-300 hover:text-indigo-200 transition flex items-center space-x-1.5 bg-indigo-950/30 border border-indigo-500/30">
             <i class="fas fa-wand-magic-sparkles text-xs text-amber-400"></i>
-            <span>O que assistir?</span>
+            <span>{{ t('nav.recommendations') }}</span>
           </a>
-          <a href="/settings" class="px-3 py-2 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition flex items-center space-x-1.5 {% if request.url.path == '/settings' %}bg-indigo-600/20 text-indigo-300 font-semibold border border-indigo-500/30{% endif %}">
+          <a href="/settings" class="px-2.5 py-2 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition flex items-center space-x-1.5 {% if request.url.path == '/settings' %}bg-indigo-600/20 text-indigo-300 font-semibold border border-indigo-500/30{% endif %}">
             <i class="fas fa-sliders text-xs"></i>
-            <span>Configurações</span>
+            <span>{{ t('nav.settings') }}</span>
           </a>
+
+          <!-- Seletor de Idioma ao lado de Configurações -->
+          <div id="langDropdownWrapper" class="relative">
+            <button type="button" onclick="toggleLanguageDropdown(event)"
+              class="px-2.5 py-2 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition flex items-center space-x-1.5 border border-gray-800 hover:border-gray-700"
+              title="{{ t('nav.language') }}">
+              {{ render_flag(current_lang) }}
+              <span class="text-xs font-medium">{{ t('nav.language') }}</span>
+              <i class="fas fa-chevron-down text-[10px] text-gray-400"></i>
+            </button>
+            <div id="langDropdownMenu" class="hidden absolute right-0 mt-2 w-48 rounded-xl bg-[#161e2e] border border-gray-700 shadow-2xl py-1.5 z-50">
+              {% for code, info in supported_languages.items() %}
+              <form action="/language" method="POST" class="m-0">
+                <input type="hidden" name="lang" value="{{ code }}">
+                <input type="hidden" name="next_url" value="{{ request.url.path }}{% if request.url.query %}?{{ request.url.query }}{% endif %}">
+                <button type="submit"
+                  class="w-full px-3.5 py-2 text-left text-xs flex items-center justify-between hover:bg-indigo-600/20 transition {% if current_lang == code %}text-indigo-300 font-bold bg-indigo-600/10{% else %}text-gray-200{% endif %}">
+                  <span class="flex items-center space-x-2.5">
+                    {{ render_flag(code) }}
+                    <span>{{ info.name }}</span>
+                  </span>
+                  {% if current_lang == code %}
+                  <i class="fas fa-check text-[10px] text-indigo-400"></i>
+                  {% endif %}
+                </button>
+              </form>
+              {% endfor %}
+            </div>
+          </div>
         </nav>
 
         <!-- Informações do Usuário e Logout -->
-        <div class="flex items-center space-x-4">
+        <div class="flex items-center space-x-3">
           <div class="hidden sm:flex items-center space-x-2 bg-gray-800/80 px-3 py-1.5 rounded-full border border-gray-700">
             <div class="w-6 h-6 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white uppercase">
               {{ user.username[0] }}
@@ -103,10 +166,10 @@
               {{ user.username }}
             </span>
           </div>
-          
-          <a href="/logout" title="Logoff / Sair" class="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-medium rounded-lg text-red-300 bg-red-950/40 hover:bg-red-900/60 border border-red-800/50 hover:border-red-600 transition">
+
+          <a href="/logout" title="{{ t('nav.logout_title') }}" class="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-medium rounded-lg text-red-300 bg-red-950/40 hover:bg-red-900/60 border border-red-800/50 hover:border-red-600 transition">
             <i class="fas fa-arrow-right-from-bracket"></i>
-            <span class="hidden sm:inline">Sair</span>
+            <span class="hidden sm:inline">{{ t('nav.logout') }}</span>
           </a>
         </div>
 
@@ -125,12 +188,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 space-y-2 sm:space-y-0">
       <div class="flex items-center space-x-2">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="font-medium text-gray-300">Jellyfin-refina v1.0</span>
+        <span class="font-medium text-gray-300">{{ t('footer.version') }}</span>
         <span class="text-gray-600">|</span>
-        <span>Porta 8585</span>
+        <span>{{ t('footer.port') }} 8585</span>
       </div>
       <div class="text-center sm:text-right font-medium text-gray-300">
-        Desenvolvido por Nelson Cherubim de Andrade
+        {{ t('footer.developer') }}
       </div>
     </div>
   </footer>

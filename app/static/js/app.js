@@ -99,23 +99,67 @@ function selectCurrentFolder() {
   closeDirectoryBrowser();
 }
 
-// Filtro instantâneo no cliente para telas de catálogo
-function setupInstantSearch(inputId, cardSelector) {
+// Filtro instantâneo no cliente para telas de catálogo (nome/ano + status)
+function setupInstantSearch(inputId, cardSelector, statusSelectId, countDisplayId) {
   const input = document.getElementById(inputId);
-  if (!input) return;
+  const statusSelect = statusSelectId ? document.getElementById(statusSelectId) : null;
+  const countDisplay = countDisplayId ? document.getElementById(countDisplayId) : null;
 
-  input.addEventListener('input', (e) => {
-    const term = e.target.value.toLowerCase().trim();
+  function applyFilters() {
+    const term = input ? input.value.toLowerCase().trim() : '';
+    const statusVal = statusSelect ? statusSelect.value : '';
     const cards = document.querySelectorAll(cardSelector);
+    let visibleCount = 0;
 
     cards.forEach(card => {
       const title = (card.getAttribute('data-title') || '').toLowerCase();
+      const year = (card.getAttribute('data-year') || '').toLowerCase();
       const meta = (card.getAttribute('data-meta') || '').toLowerCase();
-      if (!term || title.includes(term) || meta.includes(term)) {
+      const hasCover = card.getAttribute('data-has-cover') === '1';
+      const hasSubs = card.getAttribute('data-has-subs') === '1';
+
+      const matchesTerm = !term || title.includes(term) || year.includes(term) || meta.includes(term);
+      let matchesStatus = true;
+      if (statusVal === 'no_cover') {
+        matchesStatus = !hasCover;
+      } else if (statusVal === 'no_subs') {
+        matchesStatus = !hasSubs;
+      }
+
+      if (matchesTerm && matchesStatus) {
         card.style.display = '';
+        visibleCount += 1;
       } else {
         card.style.display = 'none';
       }
     });
-  });
+
+    if (countDisplay) {
+      countDisplay.textContent = String(visibleCount);
+    }
+  }
+
+  if (input) {
+    input.addEventListener('input', applyFilters);
+  }
+  if (statusSelect) {
+    statusSelect.addEventListener('change', applyFilters);
+  }
 }
+
+// Toggle do dropdown de Idioma na barra superior
+function toggleLanguageDropdown(event) {
+  event.stopPropagation();
+  const menu = document.getElementById('langDropdownMenu');
+  if (menu) {
+    menu.classList.toggle('hidden');
+  }
+}
+
+document.addEventListener('click', (event) => {
+  const wrapper = document.getElementById('langDropdownWrapper');
+  const menu = document.getElementById('langDropdownMenu');
+  if (menu && wrapper && !wrapper.contains(event.target)) {
+    menu.classList.add('hidden');
+  }
+});

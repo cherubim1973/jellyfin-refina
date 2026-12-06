@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard{% endblock %}
+{% block title %}{{ t('dash.page_title') }}{% endblock %}
 
 {% block content %}
 <div class="space-y-8">
@@ -9,33 +9,33 @@
   <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
     <div>
       <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-        Visão Geral do Acervo
+        {{ t('dash.heading') }}
       </h1>
       <p class="text-sm text-gray-400 mt-1">
-        Monitoramento em tempo real, saúde da biblioteca e inteligência multimídia.
+        {{ t('dash.subheading') }}
       </p>
     </div>
-    
+
     <div class="flex items-center space-x-3">
       <a href="/recommendations" class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-xs tracking-wide shadow-lg shadow-indigo-600/25 transition">
         <i class="fas fa-wand-magic-sparkles text-amber-300"></i>
-        <span>O Que Assistir Hoje?</span>
+        <span>{{ t('dash.cta_watch') }}</span>
       </a>
       <a href="/directories" class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 font-semibold text-xs tracking-wide transition">
         <i class="fas fa-arrows-rotate"></i>
-        <span>Escanear Mídias</span>
+        <span>{{ t('dash.cta_scan') }}</span>
       </a>
     </div>
   </div>
 
   <!-- Métricas do Acervo -->
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-    
+
     <!-- Filmes -->
     <a href="/movies" class="bg-[#161e2e] border border-gray-800/80 rounded-2xl p-5 card-hover block group">
       <div class="flex items-center justify-between">
         <div>
-          <p class="text-xs font-medium uppercase tracking-wider text-gray-400">Filmes</p>
+          <p class="text-xs font-medium uppercase tracking-wider text-gray-400">{{ t('dash.movies') }}</p>
           <p class="text-3xl font-extrabold text-white mt-1 group-hover:text-indigo-400 transition">{{ total_movies }}</p>
         </div>
         <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
@@ -44,7 +44,7 @@
       </div>
       <div class="mt-4 flex items-center text-xs text-gray-400">
         <span class="text-blue-400 hover:underline flex items-center space-x-1">
-          <span>Ver catálogo</span>
+          <span>{{ t('dash.view_catalog') }}</span>
           <i class="fas fa-arrow-right text-[10px]"></i>
         </span>
       </div>
@@ -54,7 +54,7 @@
     <a href="/series" class="bg-[#161e2e] border border-gray-800/80 rounded-2xl p-5 card-hover block group">
       <div class="flex items-center justify-between">
         <div>
-          <p class="text-xs font-medium uppercase tracking-wider text-gray-400">Séries</p>
+          <p class="text-xs font-medium uppercase tracking-wider text-gray-400">{{ t('dash.series') }}</p>
           <p class="text-3xl font-extrabold text-white mt-1 group-hover:text-purple-400 transition">{{ total_series }}</p>
         </div>
         <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
@@ -62,7 +62,7 @@
         </div>
       </div>
       <div class="mt-4 flex items-center text-xs text-gray-400">
-        <span>{{ total_series_episodes }} episódios indexados</span>
+        <span>{{ total_series_episodes }} {{ t('dash.episodes_indexed') }}</span>
       </div>
     </a>
 
@@ -70,7 +70,7 @@
     <a href="/shows" class="bg-[#161e2e] border border-gray-800/80 rounded-2xl p-5 card-hover block group">
       <div class="flex items-center justify-between">
         <div>
-          <p class="text-xs font-medium uppercase tracking-wider text-gray-400">Shows &amp; Música</p>
+          <p class="text-xs font-medium uppercase tracking-wider text-gray-400">{{ t('dash.shows') }}</p>
           <p class="text-3xl font-extrabold text-white mt-1 group-hover:text-emerald-400 transition">{{ total_shows }}</p>
         </div>
         <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
@@ -78,7 +78,7 @@
         </div>
       </div>
       <div class="mt-4 flex items-center text-xs text-gray-400">
-        <span>Concertos e apresentações</span>
+        <span>{{ t('dash.shows_desc') }}</span>
       </div>
     </a>
 
@@ -86,7 +86,7 @@
     <div class="bg-[#161e2e] border border-gray-800/80 rounded-2xl p-5">
       <div class="flex items-center justify-between">
         <div>
-          <p class="text-xs font-medium uppercase tracking-wider text-gray-400">Armazenamento Total</p>
+          <p class="text-xs font-medium uppercase tracking-wider text-gray-400">{{ t('dash.storage') }}</p>
           <p class="text-3xl font-extrabold text-white mt-1">{{ storage_formatted }}</p>
         </div>
         <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
@@ -94,7 +94,7 @@
         </div>
       </div>
       <div class="mt-4 flex items-center text-xs text-gray-400">
-        <span>{{ total_items }} arquivos de vídeo totais</span>
+        <span>{{ total_items }} {{ t('dash.total_video_files') }}</span>
       </div>
     </div>
 
@@ -108,44 +108,44 @@
           <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></div>
           <h2 class="text-lg font-bold text-white flex items-center space-x-2">
             <i class="fas fa-heart-pulse text-indigo-400 mr-1"></i>
-            Auditor de Acervo &bull; Saúde da Biblioteca
+            {{ t('dash.auditor_title') }}
           </h2>
         </div>
         <p class="text-xs text-gray-400 mt-1">
-          Diagnóstico de qualidade, auditoria para Bazarr e integridade do seu servidor multimídia.
+          {{ t('dash.auditor_desc') }}
         </p>
       </div>
       <span class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-        Auto-Check Ativo
+        {{ t('dash.auto_check') }}
       </span>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-      
+
       <!-- Card Legendas SRT -->
       <div class="bg-[#0f172a] border border-gray-800/80 rounded-xl p-5">
         <div class="flex items-center justify-between mb-3">
           <span class="text-xs font-semibold text-gray-300 uppercase tracking-wider flex items-center space-x-1.5">
             <i class="fas fa-closed-captioning text-amber-400"></i>
-            <span>Itens Sem Legenda (.srt)</span>
+            <span>{{ t('dash.no_subs_title') }}</span>
           </span>
           {% if no_subs_count > 0 %}
             <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-950/80 text-amber-300 border border-amber-800">
-              Atenção
+              {{ t('dash.attention') }}
             </span>
           {% else %}
             <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-800">
-              100% OK
+              {{ t('dash.ok_100') }}
             </span>
           {% endif %}
         </div>
         <p class="text-2xl font-black text-white">{{ no_subs_count }}</p>
         <p class="text-xs text-gray-400 mt-1">
-          Arquivos de mídia sem arquivos de legenda SRT encontrados na pasta.
+          {{ t('dash.no_subs_desc') }}
         </p>
         <div class="mt-4 pt-3 border-t border-gray-800/60 flex items-center justify-between">
-          <a href="/movies?subs=without" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium">
-            Ver filmes sem legenda &rarr;
+          <a href="/movies?status=no_subs" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium">
+            {{ t('dash.view_movies_no_subs') }} &rarr;
           </a>
         </div>
       </div>
@@ -155,25 +155,25 @@
         <div class="flex items-center justify-between mb-3">
           <span class="text-xs font-semibold text-gray-300 uppercase tracking-wider flex items-center space-x-1.5">
             <i class="fas fa-triangle-exclamation text-yellow-400"></i>
-            <span>Baixa Resolução (&lt;720p / SD)</span>
+            <span>{{ t('dash.low_res_title') }}</span>
           </span>
           {% if low_res_count > 0 %}
             <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-yellow-950/80 text-yellow-300 border border-yellow-800">
-              {{ low_res_count }} itens
+              {{ low_res_count }} {{ t('dash.items') }}
             </span>
           {% else %}
             <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-800">
-              HD / 4K Puro
+              {{ t('dash.hd_pure') }}
             </span>
           {% endif %}
         </div>
         <p class="text-2xl font-black text-white">{{ low_res_count }}</p>
         <p class="text-xs text-gray-400 mt-1">
-          Títulos com resolução analógica ou padrão recomendados para upgrade (1080p/4K).
+          {{ t('dash.low_res_desc') }}
         </p>
         <div class="mt-4 pt-3 border-t border-gray-800/60 flex items-center justify-between">
           <a href="/movies?res=SD" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium">
-            Filtrar baixa resolução &rarr;
+            {{ t('dash.filter_low_res') }} &rarr;
           </a>
         </div>
       </div>
@@ -183,25 +183,25 @@
         <div class="flex items-center justify-between mb-3">
           <span class="text-xs font-semibold text-gray-300 uppercase tracking-wider flex items-center space-x-1.5">
             <i class="fas fa-clone text-cyan-400"></i>
-            <span>Arquivos Duplicados</span>
+            <span>{{ t('dash.duplicates_title') }}</span>
           </span>
           {% if duplicates_count > 0 %}
             <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-cyan-950/80 text-cyan-300 border border-cyan-800">
-              Alerta
+              {{ t('dash.alert') }}
             </span>
           {% else %}
             <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-800">
-              Sem duplicatas
+              {{ t('dash.no_duplicates') }}
             </span>
           {% endif %}
         </div>
         <p class="text-2xl font-black text-white">{{ duplicates_count }}</p>
         <p class="text-xs text-gray-400 mt-1">
-          Títulos repetidos ocupando espaço de armazenamento duplicado.
+          {{ t('dash.duplicates_desc') }}
         </p>
         <div class="mt-4 pt-3 border-t border-gray-800/60 flex items-center justify-between">
           <span class="text-xs text-gray-500">
-            {% if duplicates_count == 0 %}Acervo limpo e otimizado{% else %}Verifique nas listagens{% endif %}
+            {% if duplicates_count == 0 %}{{ t('dash.clean_library') }}{% else %}{{ t('dash.check_listings') }}{% endif %}
           </span>
         </div>
       </div>
@@ -214,23 +214,28 @@
     <div class="flex items-center justify-between">
       <h2 class="text-lg font-bold text-white flex items-center space-x-2">
         <i class="fas fa-clock-rotate-left text-indigo-400"></i>
-        <span>Adicionados Recentemente</span>
+        <span>{{ t('dash.recent_title') }}</span>
       </h2>
       <a href="/movies" class="text-xs font-medium text-indigo-400 hover:text-indigo-300">
-        Ver acervo completo &rarr;
+        {{ t('dash.view_full_catalog') }} &rarr;
       </a>
     </div>
 
     {% if recent_items %}
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4">
       {% for item in recent_items %}
+      {% set poster_url = recent_posters.get(item.id) if recent_posters else None %}
       <a href="/media/{{ item.id }}" class="bg-[#161e2e] border border-gray-800 rounded-xl overflow-hidden card-hover group flex flex-col justify-between">
-        <div class="aspect-video bg-gradient-to-br from-gray-900 to-indigo-950/40 relative flex items-center justify-center p-3 text-center">
+        <div class="aspect-video bg-gradient-to-br from-gray-900 to-indigo-950/40 relative flex items-center justify-center overflow-hidden">
+          {% if poster_url %}
+          <img src="{{ poster_url }}" alt="{{ item.title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          {% else %}
           <i class="fas {% if item.category == 'movie' %}fa-film{% elif item.category == 'series' %}fa-tv{% else %}fa-guitar{% endif %} text-3xl text-gray-700 group-hover:text-indigo-400 transition-colors"></i>
-          
+          {% endif %}
+
           <!-- Badges de Resolução e Legenda -->
           <div class="absolute top-2 right-2 flex items-center space-x-1.5">
-            <span class="px-2 py-0.5 rounded text-[10px] uppercase font-bold 
+            <span class="px-2 py-0.5 rounded text-[10px] uppercase font-bold
               {% if item.resolution == '4K' %}badge-4k{% elif item.resolution == '1080p' %}badge-1080p{% elif item.resolution == '720p' %}badge-720p{% else %}badge-sd{% endif %}">
               {{ item.resolution }}
             </span>
@@ -249,7 +254,7 @@
             {{ item.title }}
           </h3>
           <div class="flex items-center justify-between text-xs text-gray-400 mt-1">
-            <span>{{ item.year or "N/D" }}</span>
+            <span>{{ item.year or t('common.na') }}</span>
             <span class="capitalize text-[11px] text-gray-500">{{ item.category }}</span>
           </div>
         </div>
@@ -259,13 +264,13 @@
     {% else %}
     <div class="p-12 text-center bg-[#161e2e] border border-gray-800 rounded-2xl">
       <i class="fas fa-folder-open text-4xl text-gray-600 mb-3"></i>
-      <h3 class="text-base font-bold text-gray-300">Nenhum arquivo catalogado ainda</h3>
+      <h3 class="text-base font-bold text-gray-300">{{ t('dash.empty_title') }}</h3>
       <p class="text-xs text-gray-400 max-w-md mx-auto mt-1 mb-4">
-        Configure as pastas de Filmes, Séries e Shows e execute sua primeira varredura para popular a biblioteca.
+        {{ t('dash.empty_desc') }}
       </p>
       <a href="/directories" class="inline-flex items-center space-x-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold transition">
         <i class="fas fa-gear"></i>
-        <span>Configurar Diretórios Agora</span>
+        <span>{{ t('dash.configure_dirs') }}</span>
       </a>
     </div>
     {% endif %}

@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import User
 from app.auth import hash_password, verify_password, set_auth_cookie, clear_auth_cookie, get_current_user_optional
+from app.i18n import get_current_language, translate
 from app.templating import render_template
 
 router = APIRouter()
@@ -29,20 +30,21 @@ async def process_setup(
     if db.query(User).count() > 0:
         return RedirectResponse(url="/login", status_code=status.HTTP_303_SEE_OTHER)
 
+    lang = get_current_language(request, db)
     username = username.strip()
     if len(username) < 3:
         return render_template(request, "setup.html", {
-            "error": "O nome de usuário deve ter pelo menos 3 caracteres."
+            "error": translate("setup.err_username", lang)
         }, status_code=400)
 
     if len(password) < 6:
         return render_template(request, "setup.html", {
-            "error": "A senha deve conter no mínimo 6 caracteres."
+            "error": translate("setup.err_password", lang)
         }, status_code=400)
 
     if password != confirm_password:
         return render_template(request, "setup.html", {
-            "error": "As senhas não coincidem. Digite novamente."
+            "error": translate("setup.err_mismatch", lang)
         }, status_code=400)
 
     hashed = hash_password(password)
@@ -79,10 +81,11 @@ async def process_login(
         return RedirectResponse(url="/setup", status_code=status.HTTP_303_SEE_OTHER)
 
     user = db.query(User).filter(User.username == username.strip()).first()
+    lang = get_current_language(request, db)
 
     if not user or not verify_password(password, user.hashed_password):
         return render_template(request, "login.html", {
-            "error": "Usuário ou senha inválidos. Tente novamente."
+            "error": translate("login.error_invalid", lang)
         }, status_code=400)
 
     redirect_resp = RedirectResponse(url="/dashboard", status_code=status.HTTP_303_SEE_OTHER)

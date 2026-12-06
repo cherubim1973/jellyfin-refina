@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ item.title }} ({{ item.year or "Detalhes" }}){% endblock %}
+{% block title %}{{ item.title }} ({{ item.year or t('detail.details_fallback') }}){% endblock %}
 
 {% block content %}
 <div class="space-y-8 max-w-6xl mx-auto">
@@ -10,22 +10,22 @@
     <a href="{% if item.category == 'movie' %}/movies{% elif item.category == 'series' %}/series{% else %}/shows{% endif %}"
       class="text-xs font-semibold text-gray-400 hover:text-white transition flex items-center space-x-2">
       <i class="fas fa-arrow-left"></i>
-      <span>Voltar para {% if item.category == 'movie' %}Filmes{% elif item.category == 'series' %}Séries{% else %}Shows{% endif %}</span>
+      <span>{{ t('detail.back_to') }} {% if item.category == 'movie' %}{{ t('nav.movies') }}{% elif item.category == 'series' %}{{ t('nav.series') }}{% else %}{{ t('nav.shows') }}{% endif %}</span>
     </a>
 
     <!-- Botão Forçar Atualização de Metadados -->
     <form action="/media/{{ item.id }}/refresh" method="POST" class="m-0">
-      <button type="submit" title="Recarregar metadados na internet (TMDB/Gemini)"
+      <button type="submit" title="{{ t('detail.refresh_title') }}"
         class="px-3.5 py-1.5 bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white rounded-xl border border-gray-700 text-xs font-semibold transition flex items-center space-x-1.5 shadow-sm">
         <i class="fas fa-arrows-rotate text-indigo-400"></i>
-        <span>Atualizar Dados</span>
+        <span>{{ t('detail.refresh_btn') }}</span>
       </button>
     </form>
   </div>
 
   <!-- Hero Card Principal com Metadados Ricos -->
   <div class="bg-[#161e2e] border border-gray-800 rounded-3xl overflow-hidden shadow-2xl relative">
-    
+
     {% if meta.backdrop_url %}
     <!-- Backdrop de Fundo com Gradiente -->
     <div class="absolute inset-0 h-80 opacity-20 bg-cover bg-center pointer-events-none" style="background-image: url('{{ meta.backdrop_url }}');"></div>
@@ -33,7 +33,7 @@
     {% endif %}
 
     <div class="relative p-6 sm:p-10 flex flex-col md:flex-row gap-8 items-start">
-      
+
       <!-- Pôster da Obra -->
       <div class="w-full sm:w-64 flex-shrink-0">
         <div class="aspect-[2/3] rounded-2xl overflow-hidden bg-gradient-to-br from-gray-900 to-[#1e1b4b] border border-gray-700 shadow-xl flex items-center justify-center relative group">
@@ -45,7 +45,7 @@
             <p class="text-xs text-gray-400 font-medium">{{ item.title }}</p>
           </div>
           {% endif %}
-          
+
           <div class="absolute top-3 right-3 flex items-center space-x-1">
             <span class="px-2.5 py-1 rounded-lg text-xs uppercase font-extrabold shadow-md
               {% if item.resolution == '4K' %}badge-4k{% elif item.resolution == '1080p' %}badge-1080p{% elif item.resolution == '720p' %}badge-720p{% else %}badge-sd{% endif %}">
@@ -57,7 +57,7 @@
 
       <!-- Informações Principais & Botão Watch Trailer -->
       <div class="flex-1 space-y-5">
-        
+
         <!-- Título e Linha de Meta -->
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-2">
@@ -82,7 +82,7 @@
           </h1>
           {% if meta.original_title and meta.original_title != item.title %}
           <p class="text-xs text-gray-400 mt-0.5 italic">
-            Título Original: {{ meta.original_title }}
+            {{ t('detail.original_title') }} {{ meta.original_title }}
           </p>
           {% endif %}
         </div>
@@ -103,11 +103,11 @@
           <a href="{{ meta.trailer_url }}" target="_blank" rel="noopener noreferrer"
             class="btn-watch-trailer inline-flex items-center space-x-3 px-6 py-3.5 rounded-2xl text-sm font-bold uppercase tracking-wider">
             <i class="fab fa-youtube text-xl text-white"></i>
-            <span>Watch Trailer</span>
+            <span>{{ t('detail.watch_trailer') }}</span>
             <i class="fas fa-arrow-up-right-from-square text-xs opacity-75"></i>
           </a>
           <span class="block text-[11px] text-gray-400 mt-2">
-            Abre o trailer oficial da obra no YouTube em uma nova aba.
+            {{ t('detail.trailer_hint') }}
           </span>
         </div>
 
@@ -115,7 +115,7 @@
         <div class="pt-2">
           <h2 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5 flex items-center space-x-1.5">
             <i class="fas fa-align-left text-indigo-400"></i>
-            <span>Sinopse</span>
+            <span>{{ t('detail.synopsis') }}</span>
           </h2>
           <p class="text-sm text-gray-300 leading-relaxed">
             {% if meta.gemini_synopsis %}
@@ -131,13 +131,13 @@
         <div class="pt-2">
           <h2 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2 flex items-center space-x-1.5">
             <i class="fas fa-users text-indigo-400"></i>
-            <span>Elenco Principal</span>
+            <span>{{ t('detail.cast') }}</span>
           </h2>
           <div class="flex flex-wrap gap-2">
             {% for actor in meta.cast %}
             <span class="px-2.5 py-1 rounded-lg bg-[#0d121f] text-gray-300 text-xs border border-gray-800">
               <strong class="text-white">{{ actor.name }}</strong>
-              {% if actor.character %}<span class="text-gray-500">como {{ actor.character }}</span>{% endif %}
+              {% if actor.character %}<span class="text-gray-500">{{ t('detail.as_character') }} {{ actor.character }}</span>{% endif %}
             </span>
             {% endfor %}
           </div>
@@ -157,15 +157,15 @@
         <i class="fas fa-wand-magic-sparkles"></i>
       </div>
       <div>
-        <h2 class="text-base font-bold text-white">Curadoria &amp; Curiosidades de Bastidores</h2>
-        <p class="text-xs text-gray-400">Insights cinematográficos e fatos interessantes sobre a produção.</p>
+        <h2 class="text-base font-bold text-white">{{ t('detail.curation_title') }}</h2>
+        <p class="text-xs text-gray-400">{{ t('detail.curation_subtitle') }}</p>
       </div>
     </div>
 
     {% if meta.why_watch %}
     <div class="p-4 rounded-xl bg-indigo-950/30 border border-indigo-800/40 text-xs sm:text-sm text-indigo-200">
       <strong class="text-indigo-300 block mb-1">
-        <i class="fas fa-thumbs-up mr-1 text-amber-400"></i> Por que vale a pena assistir?
+        <i class="fas fa-thumbs-up mr-1 text-amber-400"></i> {{ t('detail.why_watch') }}
       </strong>
       {{ meta.why_watch }}
     </div>
@@ -173,7 +173,7 @@
 
     {% if meta.trivia %}
     <div>
-      <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Fatos Fascinantes de Produção:</h3>
+      <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">{{ t('detail.trivia_title') }}</h3>
       <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
         {% for fact in meta.trivia %}
         <li class="flex items-start space-x-2">
@@ -191,47 +191,47 @@
   <div class="bg-[#161e2e] border border-gray-800 rounded-3xl p-6 sm:p-8 space-y-4">
     <h2 class="text-base font-bold text-white flex items-center space-x-2">
       <i class="fas fa-circle-info text-blue-400"></i>
-      <span>Informações do Arquivo no Servidor</span>
+      <span>{{ t('detail.file_info_title') }}</span>
     </h2>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-      
+
       <div class="p-4 rounded-xl bg-[#0d121f] border border-gray-800 space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-gray-400 font-medium">Nome Original do Arquivo:</span>
+          <span class="text-gray-400 font-medium">{{ t('detail.original_filename') }}</span>
           <span class="text-gray-200 font-mono font-semibold">{{ item.original_filename }}</span>
         </div>
         <div class="flex items-center justify-between">
-          <span class="text-gray-400 font-medium">Resolução Detectada:</span>
+          <span class="text-gray-400 font-medium">{{ t('detail.detected_resolution') }}</span>
           <span class="font-bold text-indigo-400">{{ item.resolution }}</span>
         </div>
         <div class="flex items-center justify-between">
-          <span class="text-gray-400 font-medium">Tamanho no Disco:</span>
+          <span class="text-gray-400 font-medium">{{ t('detail.disk_size') }}</span>
           <span class="text-gray-200 font-semibold">{{ formatted_size }}</span>
         </div>
       </div>
 
       <div class="p-4 rounded-xl bg-[#0d121f] border border-gray-800 space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-gray-400 font-medium">Status de Legendas (.srt):</span>
+          <span class="text-gray-400 font-medium">{{ t('detail.srt_status') }}</span>
           {% if item.has_subtitles %}
             <span class="text-emerald-400 font-bold flex items-center space-x-1">
               <i class="fas fa-circle-check"></i>
-              <span>Legenda SRT Presente</span>
+              <span>{{ t('detail.srt_present') }}</span>
             </span>
           {% else %}
             <span class="text-amber-400 font-bold flex items-center space-x-1">
               <i class="fas fa-triangle-exclamation"></i>
-              <span>Sem Legenda (Importar no Bazarr)</span>
+              <span>{{ t('detail.srt_missing') }}</span>
             </span>
           {% endif %}
         </div>
         <div class="flex items-center justify-between">
-          <span class="text-gray-400 font-medium">Catalogado em:</span>
-          <span class="text-gray-300">{{ item.created_at.strftime('%d/%m/%Y às %H:%M') }}</span>
+          <span class="text-gray-400 font-medium">{{ t('detail.cataloged_at') }}</span>
+          <span class="text-gray-300">{{ item.created_at.strftime('%d/%m/%Y %H:%M') }}</span>
         </div>
         <div class="flex items-center justify-between">
-          <span class="text-gray-400 font-medium">ID no SQLite:</span>
+          <span class="text-gray-400 font-medium">{{ t('detail.sqlite_id') }}</span>
           <span class="text-gray-500 font-mono">#{{ item.id }}</span>
         </div>
       </div>
@@ -240,14 +240,14 @@
 
     <!-- Caminho Absoluto -->
     <div class="p-4 rounded-xl bg-[#0d121f] border border-gray-800">
-      <span class="text-gray-400 font-medium block text-xs mb-1">Caminho Absoluto no Servidor:</span>
+      <span class="text-gray-400 font-medium block text-xs mb-1">{{ t('detail.abs_path') }}</span>
       <code class="text-xs text-indigo-300 font-mono break-all select-all">{{ item.file_path }}</code>
     </div>
 
     <!-- Lista de Legendas SRT -->
     {% if subtitles_list %}
     <div class="p-4 rounded-xl bg-[#0d121f] border border-gray-800">
-      <span class="text-gray-400 font-medium block text-xs mb-2">Arquivos de Legenda Associados (.srt):</span>
+      <span class="text-gray-400 font-medium block text-xs mb-2">{{ t('detail.associated_subs') }}</span>
       <ul class="space-y-1 text-xs font-mono text-emerald-400">
         {% for srt in subtitles_list %}
         <li class="flex items-center space-x-2">

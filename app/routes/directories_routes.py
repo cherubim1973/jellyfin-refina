@@ -1,11 +1,14 @@
 import os
 from pathlib import Path
-from fastapi import APIRouter, Depends, Request, Form, HTTPException, Query
+from fastapi import APIRouter, BackgroundTasks, Depends, Request, Form, HTTPException, Query
 from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import Setting
 from app.auth import require_auth
+from app.config import TMDB_API_KEY as ENV_TMDB_API
+from app.i18n import get_current_language, translate
+from app.metadata_service import get_api_key, sync_missing_tmdb_metadata, tmdb_sync_lock
 from app.scanner import scan_directory
 from app.templating import render_template
 
@@ -52,18 +55,20 @@ async def save_directories(
     set_setting_value(db, "series_dir", series_dir.strip())
     set_setting_value(db, "shows_dir", shows_dir.strip())
 
+    lang = get_current_language(request, db)
     return render_template(request, "directories.html", {
         "user": user,
         "movie_dir": movie_dir.strip(),
         "series_dir": series_dir.strip(),
         "shows_dir": shows_dir.strip(),
-        "message": "Diretórios salvos com sucesso!",
+        "message": translate("dirs.msg_saved", lang),
         "scan_results": None
     })
 
 @router.post("/directories/scan")
 async def trigger_scan(
     request: Request,
+    background_tasks: BackgroundTasks,
     user=Depends(require_auth),
     db: Session = Depends(get_db)
 ):
@@ -82,12 +87,17 @@ async def trigger_scan(
         res = scan_directory("show", shows_dir, db)
         results.append(res)
 
+    lang = get_current_language(request, db)
+    tmdb_key = get_api_key(db, "tmdb_api_key", ENV_TMDB_API)
+    if tmdb_key and not tmdb_sync_lock.locked():
+        background_tasks.add_task(sync_missing_tmdb_metadata, False, lang)
+
     return render_template(request, "directories.html", {
         "user": user,
         "movie_dir": movie_dir,
         "series_dir": series_dir,
         "shows_dir": shows_dir,
-        "message": "Varredura concluída com sucesso!",
+        "message": translate("dirs.msg_scanned", lang),
         "scan_results": results
     })
 

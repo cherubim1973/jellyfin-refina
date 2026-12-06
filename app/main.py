@@ -33,7 +33,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Jellyfin-refina",
     description="Sistema inteligente de catalogação, auditoria e curadoria de acervo multimídia",
-    version="1.0.0",
+    version="1.1.0",
     lifespan=lifespan
 )
 
